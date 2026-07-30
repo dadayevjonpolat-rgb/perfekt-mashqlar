@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Perfekt Bekati — Nemis tili mashqlari</title>
+<style>
+  :root{
+    --cream:#F2EEE3;
+    --navy:#1B2A41;
+    --navy-2:#263A55;
+    --amber:#D98E3B;
+    --amber-dark:#B96F1F;
+    --green:#3E7C4A;
+    --red:#B23A34;
+    --line:#C9C0AC;
+    --paper:#FBF9F3;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:var(--cream);
+    color:var(--navy);
+    font-family:'Georgia', 'Iowan Old Style', serif;
+    line-height:1.5;
+  }
+  .board-font{
+    font-family:'Courier New', monospace;
+    letter-spacing:2px;
+  }
+  header.hero{
+    background:var(--navy);
+    color:var(--cream);
+    padding:56px 20px 40px;
+    position:relative;
+    overflow:hidden;
+    border-bottom:6px solid var(--amber);
+  }
+  header.hero::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:repeating-linear-gradient(90deg, rgba(255,255,255,0.03) 0 2px, transparent 2px 40px);
+  }
+  .hero-inner{max-width:900px;margin:0 auto;position:relative;}
+  .eyebrow{
+    display:inline-block;
+    font-family:'Courier New', monospace;
+    letter-spacing:3px;
+    font-size:12px;
+    text-transform:uppercase;
+    background:var(--amber);
+    color:var(--navy);
+    padding:4px 10px;
+    border-radius:2px;
+    margin-bottom:18px;
+  }
+  h1{
+    font-size:42px;
+    margin:0 0 10px;
+    font-weight:700;
+  }
+  .subtitle{
+    font-size:17px;
+    max-width:640px;
+    opacity:0.9;
+  }
+  .board{
+    margin-top:28px;
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+    font-family:'Courier New', monospace;
+  }
+  .flap{
+    background:#0F1B2B;
+    color:var(--amber);
+    padding:10px 14px;
+    border-radius:3px;
+    font-size:13px;
+    letter-spacing:1px;
+    border:1px solid #33465f;
+  }
+  main{max-width:900px;margin:0 auto;padding:40px 20px 100px;}
+  .rule-card{
+    background:var(--paper);
+    border:1px solid var(--line);
+    border-left:5px solid var(--amber);
+    padding:18px 22px;
+    border-radius:4px;
+    margin-bottom:40px;
+    font-size:15px;
+  }
+  .rule-card b{color:var(--navy-2);}
+  section.station{
+    margin-bottom:56px;
+  }
+  .station-head{
+    display:flex;
+    align-items:baseline;
+    gap:14px;
+    margin-bottom:6px;
+    border-bottom:2px solid var(--navy);
+    padding-bottom:10px;
+  }
+  .station-num{
+    font-family:'Courier New', monospace;
+    background:var(--navy);
+    color:var(--amber);
+    padding:4px 10px;
+    border-radius:3px;
+    font-size:14px;
+  }
+  .station-head h2{
+    margin:0;
+    font-size:24px;
+  }
+  .station-desc{
+    color:#4a4a4a;
+    font-size:14.5px;
+    margin:8px 0 22px;
+  }
+  .item{
+    background:var(--paper);
+    border:1px solid var(--line);
+    border-radius:6px;
+    padding:14px 18px;
+    margin-bottom:12px;
+  }
+  .item-row{
+    display:flex;
+    gap:12px;
+    align-items:center;
+    flex-wrap:wrap;
+  }
+  .item-num{
+    font-family:'Courier New', monospace;
+    color:var(--amber-dark);
+    font-weight:bold;
+    min-width:26px;
+  }
+  .sentence{flex:1;min-width:200px;font-size:16px;}
+  .sentence .inf{
+    color:var(--navy-2);
+    font-style:italic;
+    font-weight:bold;
+  }
+  input[type=text]{
+    font-family:'Georgia', serif;
+    font-size:15.5px;
+    padding:7px 10px;
+    border:1px solid var(--line);
+    border-radius:4px;
+    background:#fff;
+    min-width:220px;
+    flex:1;
+  }
+  input[type=text]:focus{outline:2px solid var(--amber);border-color:var(--amber);}
+  .verb-only{
+    display:flex;
+    align-items:center;
+    gap:14px;
+  }
+  .verb-tag{
+    font-family:'Courier New', monospace;
+    background:var(--navy);
+    color:var(--cream);
+    padding:6px 12px;
+    border-radius:4px;
+    font-size:14px;
+    min-width:110px;
+    text-align:center;
+  }
+  .feedback{
+    font-size:13px;
+    margin-top:6px;
+    min-height:18px;
+    font-family:'Courier New', monospace;
+  }
+  .feedback.ok{color:var(--green);}
+  .feedback.bad{color:var(--red);}
+  .btn{
+    font-family:'Courier New', monospace;
+    letter-spacing:1px;
+    background:var(--amber);
+    color:var(--navy);
+    border:none;
+    padding:12px 22px;
+    border-radius:4px;
+    font-size:14px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:transform 0.1s ease, background 0.15s ease;
+  }
+  .btn:hover{background:var(--amber-dark);color:var(--cream);}
+  .btn:active{transform:scale(0.97);}
+  .btn.secondary{
+    background:transparent;
+    color:var(--navy);
+    border:1.5px solid var(--navy);
+  }
+  .btn.secondary:hover{background:var(--navy);color:var(--cream);}
+  .station-actions{
+    display:flex;
+    gap:12px;
+    margin-top:18px;
+    flex-wrap:wrap;
+    align-items:center;
+  }
+  .stamp{
+    font-family:'Courier New', monospace;
+    font-weight:bold;
+    letter-spacing:1px;
+    padding:10px 18px;
+    border-radius:4px;
+    background:var(--navy);
+    color:var(--amber);
+    display:none;
+  }
+  /* MCQ styling */
+  .mcq .opts{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:8px;
+    margin-top:10px;
+  }
+  .opt{
+    border:1.5px solid var(--line);
+    background:#fff;
+    border-radius:4px;
+    padding:9px 12px;
+    cursor:pointer;
+    font-size:15px;
+    transition:all 0.12s ease;
+  }
+  .opt:hover{border-color:var(--amber);}
+  .opt.selected{border-color:var(--navy);background:#eee6d5;}
+  .opt.correct{border-color:var(--green);background:#e5f2e7;color:var(--green);font-weight:bold;}
+  .opt.incorrect{border-color:var(--red);background:#f7e6e5;color:var(--red);}
+  /* Section 4 story */
+  .story{
+    background:var(--paper);
+    border:1px solid var(--line);
+    border-radius:6px;
+    padding:26px 28px;
+    font-size:17px;
+    line-height:2.1;
+  }
+  .story input{
+    width:150px;
+    min-width:120px;
+    display:inline-block;
+    margin:0 2px;
+    text-align:center;
+  }
+  .verb-pool{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+    margin-bottom:20px;
+  }
+  .verb-pool span{
+    font-family:'Courier New', monospace;
+    background:var(--navy);
+    color:var(--amber);
+    padding:5px 11px;
+    border-radius:14px;
+    font-size:13px;
+  }
+  .score-strip{
+    position:sticky;
+    bottom:0;
+    background:var(--navy);
+    color:var(--cream);
+    padding:14px 20px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    font-family:'Courier New', monospace;
+    border-top:4px solid var(--amber);
+    flex-wrap:wrap;
+    gap:10px;
+  }
+  .score-strip .totals{font-size:14px;}
+  .score-strip .totals b{color:var(--amber);font-size:16px;}
+  footer{
+    text-align:center;
+    padding:30px 20px 60px;
+    color:#6b6b6b;
+    font-size:13px;
+  }
+  @media (max-width:600px){
+    h1{font-size:30px;}
+    .mcq .opts{grid-template-columns:1fr;}
+    .story{font-size:15.5px;line-height:2.4;}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-inner">
+    <span class="eyebrow">Grammatika bekati</span>
+    <h1>PERFEKT BEKATI</h1>
+    <p class="subtitle">Nemis tilida Perfekt zamonni mashq qilish uchun 4 ta bekat. Har bir bekatda toʻxtab, javobingizni tekshiring — poyezd keyingi bekatga sizni kutadi.</p>
+    <div class="board board-font">
+      <div class="flap">01 — GAPLAR</div>
+      <div class="flap">02 — FELLAR</div>
+      <div class="flap">03 — TEST</div>
+      <div class="flap">04 — MATN</div>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <div class="rule-card">
+    <p><b>Eslatma:</b> Kuchsiz fellar (-t bilan) — oʻzak oʻzgarmaydi: <i>lernen → gelernt</i>. Kuchli fellar (-en bilan) — koʻpincha unlisi oʻzgaradi: <i>singen → gesungen</i>. Aralash fellar -t bilan tugaydi, lekin oʻzagi oʻzgaradi: <i>denken → gedacht</i>.</p>
+    <p style="margin-bottom:0;">Harakat yoki holat oʻzgarishini bildiruvchi fellar (<i>gehen, fahren, kommen, schwimmen, fliegen, bleiben, rennen</i>) — <b>sein</b> bilan; qolganlari <b>haben</b> bilan ishlatiladi.</p>
+  </div>
+
+  <!-- SECTION 1 -->
+  <section class="station" id="s1">
+    <div class="station-head">
+      <span class="station-num">01</span>
+      <h2>Gaplarni toʻldiring</h2>
+    </div>
+    <p class="station-desc">Qavsdagi fe'lni Perfekt shakliga oʻtkazing (yordamchi fe'l + Partizip II). Variant berilmagan — oʻzingiz toʻgʻri shaklni toping.</p>
+    <div id="s1-list"></div>
+    <div class="station-actions">
+      <button class="btn" onclick="checkSection(1)">Tekshirish</button>
+      <button class="btn secondary" onclick="revealSection(1)">Javoblarni koʻrsatish</button>
+      <span class="stamp" id="stamp1">✔ BEKAT 01 OʻTILDI</span>
+    </div>
+  </section>
+
+  <!-- SECTION 2 -->
+  <section class="station" id="s2">
+    <div class="station-head">
+      <span class="station-num">02</span>
+      <h2>Fellarning oʻzini Perfektga oʻtkazing</h2>
+    </div>
+    <p class="station-desc">Endi gapsiz, faqat fe'l beriladi. "er/sie/es" uchun toʻliq Perfekt shaklini yozing (masalan: <i>hat gemacht</i>). Diqqat: -t, -d yoki bir nechta undosh bilan tugaydigan oʻzaklarga (arbeiten, öffnen, warten kabi) <b>-et</b> qoʻshiladi.</p>
+    <div id="s2-list"></div>
+    <div class="station-actions">
+      <button class="btn" onclick="checkSection(2)">Tekshirish</button>
+      <button class="btn secondary" onclick="revealSection(2)">Javoblarni koʻrsatish</button>
+      <span class="stamp" id="stamp2">✔ BEKAT 02 OʻTILDI</span>
+    </div>
+  </section>
+
+  <!-- SECTION 3 -->
+  <section class="station" id="s3">
+    <div class="station-head">
+      <span class="station-num">03</span>
+      <h2>Test</h2>
+    </div>
+    <p class="station-desc">Har bir savol uchun toʻgʻri variantni tanlang.</p>
+    <div id="s3-list"></div>
+    <div class="station-actions">
+      <button class="btn" onclick="checkSection(3)">Natijani koʻrish</button>
+      <span class="stamp" id="stamp3">✔ BEKAT 03 OʻTILDI</span>
+    </div>
+  </section>
+
+  <!-- SECTION 4 -->
+  <section class="station" id="s4">
+    <div class="station-head">
+      <span class="station-num">04</span>
+      <h2>Sayohat kundaligi — Berlinda bir kun</h2>
+    </div>
+    <p class="station-desc">Quyidagi matnda boʻsh joylar bor. Tepada berilgan 10 ta fe'ldan mosini tanlab, Perfekt shaklida yozing. Har bir fe'l faqat bir marta ishlatiladi.</p>
+    <div class="verb-pool" id="s4-pool"></div>
+    <div class="story" id="s4-story"></div>
+    <div class="station-actions">
+      <button class="btn" onclick="checkSection(4)">Tekshirish</button>
+      <button class="btn secondary" onclick="revealSection(4)">Javoblarni koʻrsatish</button>
+      <span class="stamp" id="stamp4">✔ BEKAT 04 OʻTILDI</span>
+    </div>
+  </section>
+
+</main>
+
+<div class="score-strip">
+  <div class="totals">Umumiy natija: <b id="totalScore">0 / 0</b></div>
+  <div class="totals" id="totalMsg">Boshlash uchun bekatlardagi "Tekshirish" tugmasini bosing.</div>
+</div>
+
+<footer>Perfekt Bekati — nemis tili mashqlari · Har doim qayta ishlashingiz mumkin, javoblar saqlanmaydi.</footer>
+
+<script>
+// ---------- DATA ----------
+
+const s1data = [
+  {before:"Ich", inf:"lernen", after:"Deutsch.", answers:["habe deutsch gelernt","habe gelernt"], display:"Ich ___ Deutsch ___."},
+  {inf:"spielen", display:"Wir ___ Fußball ___.", answers:["haben fußball gespielt","haben gespielt"]},
+  {inf:"singen", display:"Er ___ ein Lied ___.", answers:["hat ein lied gesungen","hat gesungen"]},
+  {inf:"schreiben", display:"Sie ___ einen Brief ___.", answers:["hat einen brief geschrieben","hat geschrieben"]},
+  {inf:"fahren", display:"Du ___ nach Berlin ___.", answers:["bist nach berlin gefahren","bist gefahren"]},
+  {inf:"lesen", display:"Ich ___ das Buch ___.", answers:["habe das buch gelesen","habe gelesen"]},
+  {inf:"gehen", display:"Wir ___ ins Kino ___.", answers:["sind ins kino gegangen","sind gegangen"]},
+  {inf:"denken", display:"Er ___ an mich ___.", answers:["hat an mich gedacht","hat gedacht"]},
+  {inf:"bringen", display:"Meine Mutter ___ mir Blumen ___.", answers:["hat mir blumen gebracht","hat gebracht"]},
+  {inf:"kennen", display:"Ich ___ das Wort nicht ___.", answers:["habe das wort nicht gekannt","habe nicht gekannt","habe gekannt"]},
+  {inf:"schwimmen", display:"Die Kinder ___ im See ___.", answers:["sind im see geschwommen","sind geschwommen"]},
+  {inf:"wissen", display:"Wir ___ die Antwort nicht ___.", answers:["haben die antwort nicht gewusst","haben nicht gewusst","haben gewusst"]},
+  {inf:"suchen", display:"Ich ___ meine Tasche ___.", answers:["habe meine tasche gesucht","habe gesucht"]},
+  {inf:"lachen", display:"Sie ___ laut ___.", answers:["haben laut gelacht","haben gelacht"]},
+  {inf:"kommen", display:"Der Zug ___ pünktlich ___.", answers:["ist pünktlich gekommen","ist gekommen"]},
+  {inf:"helfen", display:"Ich ___ meinem Freund ___.", answers:["habe meinem freund geholfen","habe geholfen"]},
+  {inf:"machen", display:"Wir ___ den Test gut ___.", answers:["haben den test gut gemacht","haben gut gemacht","haben gemacht"]},
+  {inf:"schlafen", display:"Er ___ die ganze Nacht ___.", answers:["hat die ganze nacht geschlafen","hat geschlafen"]},
+  {inf:"kochen", display:"Ich ___ das Essen ___.", answers:["habe das essen gekocht","habe gekocht"]},
+  {inf:"fragen", display:"Die Lehrerin ___ die Frage ___.", answers:["hat die frage gefragt","hat gefragt"]}
+];
+
+const s2data = [
+  {inf:"machen", answers:["hat gemacht"]},
+  {inf:"gehen", answers:["ist gegangen"]},
+  {inf:"trinken", answers:["hat getrunken"]},
+  {inf:"essen", answers:["hat gegessen"]},
+  {inf:"sehen", answers:["hat gesehen"]},
+  {inf:"sprechen", answers:["hat gesprochen"]},
+  {inf:"nehmen", answers:["hat genommen"]},
+  {inf:"geben", answers:["hat gegeben"]},
+  {inf:"finden", answers:["hat gefunden"]},
+  {inf:"tragen", answers:["hat getragen"]},
+  {inf:"waschen", answers:["hat gewaschen"]},
+  {inf:"fliegen", answers:["ist geflogen"]},
+  {inf:"bleiben", answers:["ist geblieben"]},
+  {inf:"rennen", answers:["ist gerannt"]},
+  {inf:"brennen", answers:["hat gebrannt"]},
+  {inf:"nennen", answers:["hat genannt"]},
+  {inf:"arbeiten", answers:["hat gearbeitet"]},
+  {inf:"öffnen", answers:["hat geöffnet"]},
+  {inf:"warten", answers:["hat gewartet"]},
+  {inf:"kaufen", answers:["hat gekauft"]}
+];
+
+const s3data = [
+  {q:"Ich ___ gestern viel ___.", opts:["habe … gearbeit","habe … gearbeitet","bin … gearbeitet","habe … gearbeiten"], correct:1},
+  {q:"Er ___ das Fenster ___.", opts:["hat … geöffnet","hat … geöffnt","ist … geöffnet","hat … öffnet"], correct:0},
+  {q:"Wir ___ nach Hause ___.", opts:["haben … gegangen","sind … gegangen","sind … gegeht","haben … gegeht"], correct:1},
+  {q:"Sie (u) ___ ein Foto ___.", opts:["hat … gemacht","ist … gemacht","hat … gemachen","hat … gemächt"], correct:0},
+  {q:"Ich ___ einen Kaffee ___.", opts:["habe … getrinkt","habe … getrunken","bin … getrunken","habe … getrunkt"], correct:1},
+  {q:"Der Film ___ um 21 Uhr ___.", opts:["hat … beginnt","ist … begonnen","hat … begonnen","ist … beginnt"], correct:2},
+  {q:"Meine Schwester ___ mir ___.", opts:["hat … geholft","hat … geholfen","ist … geholfen","hat … helft"], correct:1},
+  {q:"Wir ___ das nicht ___.", opts:["haben … gewisst","haben … gewusst","haben … gewußt","sind … gewusst"], correct:1},
+  {q:"Ich ___ spät nach Hause ___.", opts:["habe … gekommen","habe … gekommt","bin … gekommen","bin … kommen"], correct:2},
+  {q:"Er ___ die ganze Zeit ___.", opts:["hat … gelacht","hat … gelachen","ist … gelacht","hat … lacht"], correct:0},
+  {q:"Die Blumen ___ schön ___.", opts:["haben … geblüht","sind … geblüht","haben … geblüt","haben … blüht"], correct:0},
+  {q:"Ich ___ an dich ___.", opts:["habe … gedenkt","habe … gedacht","bin … gedacht","habe … denkt"], correct:1},
+  {q:"Wir ___ im Fluss ___.", opts:["haben … geschwommen","sind … geschwimmt","sind … geschwommen","haben … geschwimmt"], correct:2},
+  {q:"Er ___ mir ein Buch ___.", opts:["hat … gebringt","hat … gebracht","ist … gebracht","hat … gebrachen"], correct:1},
+  {q:"Ich ___ den Namen nicht ___.", opts:["habe … gekannt","bin … gekannt","habe … gekennt","habe … kennt"], correct:0},
+  {q:"Die Kinder ___ im Garten ___.", opts:["haben … gespielt","sind … gespielt","haben … gespielen","haben … spielt"], correct:0},
+  {q:"Ich ___ mit dem Zug ___.", opts:["habe … gefahren","bin … gefahren","bin … gefahrt","habe … gefahrt"], correct:1},
+  {q:"Wir ___ das Zimmer ___.", opts:["haben … geputzt","sind … geputzt","haben … geputzen","haben … putzt"], correct:0}
+];
+
+const s4pool = ["laufen","essen","fliegen","trinken","sprechen","besuchen","schlafen","kaufen","fotografieren","sehen"];
+// answers keyed by blank index
+const s4answers = [
+  ["bin geflogen"],
+  ["habe besucht"],
+  ["habe gesehen"],
+  ["habe gegessen"],
+  ["habe gekauft"],
+  ["habe gesprochen"],
+  ["habe fotografiert"],
+  ["bin gelaufen"],
+  ["habe getrunken"],
+  ["habe geschlafen"]
+];
+
+const s4template = `Am Montag ___0___ ich nach Berlin ___0___. Zuerst ___1___ ich das Brandenburger Tor ___1___, und danach ___2___ ich den Fernsehturm ___2___. Mittags ___3___ ich eine Currywurst ___3___ — sehr lecker! Am Nachmittag ___4___ ich ein kleines Geschenk für meine Familie ___4___. Im Café ___5___ ich mit einer netten Frau aus München ___5___, und ich ___6___ sie ___6___. Am Abend ___7___ ich durch den Park ___7___ und ___8___ dabei einen Tee ___8___. Ich war sehr müde — deshalb ___9___ ich sehr gut ___9___.`;
+
+// ---------- HELPERS ----------
+function norm(s){
+  return s.toLowerCase()
+    .replace(/ß/g,"ss")
+    .replace(/[.,!?]/g,"")
+    .replace(/\s+/g," ")
+    .trim();
+}
+
+let scores = {1:{correct:0,total:0}, 2:{correct:0,total:0}, 3:{correct:0,total:0}, 4:{correct:0,total:0}};
+
+function updateTotal(){
+  let c=0,t=0;
+  for(const k in scores){c+=scores[k].correct;t+=scores[k].total;}
+  document.getElementById('totalScore').textContent = c+" / "+t;
+  const msg = document.getElementById('totalMsg');
+  if(t===0){msg.textContent="Boshlash uchun bekatlardagi \"Tekshirish\" tugmasini bosing.";}
+  else if(c===t){msg.textContent="Ajoyib! Barcha bekatlar toʻliq oʻtildi.";}
+  else{msg.textContent="Davom eting — har bir bekatni yakunlang.";}
+}
+
+// ---------- RENDER SECTION 1 ----------
+const s1list = document.getElementById('s1-list');
+s1data.forEach((item,i)=>{
+  const div = document.createElement('div');
+  div.className='item';
+  div.innerHTML = `
+    <div class="item-row">
+      <span class="item-num">${i+1}.</span>
+      <span class="sentence">${item.display} <span class="inf">(${item.inf})</span></span>
+      <input type="text" id="s1-in-${i}" placeholder="masalan: hat gemacht">
+    </div>
+    <div class="feedback" id="s1-fb-${i}"></div>
+  `;
+  s1list.appendChild(div);
+});
+
+// ---------- RENDER SECTION 2 ----------
+const s2list = document.getElementById('s2-list');
+s2data.forEach((item,i)=>{
+  const div = document.createElement('div');
+  div.className='item';
+  div.innerHTML = `
+    <div class="item-row verb-only">
+      <span class="item-num">${i+1}.</span>
+      <span class="verb-tag">${item.inf}</span>
+      <input type="text" id="s2-in-${i}" placeholder="hat / ist + Partizip II">
+    </div>
+    <div class="feedback" id="s2-fb-${i}"></div>
+  `;
+  s2list.appendChild(div);
+});
+
+// ---------- RENDER SECTION 3 ----------
+const s3list = document.getElementById('s3-list');
+const s3selected = new Array(s3data.length).fill(null);
+s3data.forEach((item,i)=>{
+  const div = document.createElement('div');
+  div.className='item mcq';
+  let optsHtml = item.opts.map((o,oi)=>`<div class="opt" id="s3-opt-${i}-${oi}" onclick="selectOpt(${i},${oi})">${o}</div>`).join('');
+  div.innerHTML = `
+    <div class="item-row"><span class="item-num">${i+1}.</span><span class="sentence">${item.q}</span></div>
+    <div class="opts">${optsHtml}</div>
+  `;
+  s3list.appendChild(div);
+});
+function selectOpt(i,oi){
+  if(document.getElementById('stamp3').style.display==='inline-block') return; // locked after check
+  s3selected[i]=oi;
+  s3data[i].opts.forEach((o,x)=>{
+    document.getElementById(`s3-opt-${i}-${x}`).classList.toggle('selected', x===oi);
+  });
+}
+
+// ---------- RENDER SECTION 4 ----------
+const poolDiv = document.getElementById('s4-pool');
+s4pool.forEach(v=>{
+  const s = document.createElement('span');
+  s.textContent = v;
+  poolDiv.appendChild(s);
+});
+const storyDiv = document.getElementById('s4-story');
+const occurrenceCount = {};
+let storyHtml = s4template.replace(/___(\d)___/g, (m,idx)=>{
+  const n = (occurrenceCount[idx]=(occurrenceCount[idx]||0)+1);
+  const slot = n===1 ? 'a' : 'b';
+  const ph = n===1 ? 'bin/habe...' : 'Partizip II...';
+  const w = n===1 ? '90px' : '150px';
+  return `<input type="text" id="s4-in-${idx}-${slot}" style="width:${w}" placeholder="${ph}">`;
+});
+storyDiv.innerHTML = storyHtml;
+
+// ---------- CHECK LOGIC ----------
+function checkSection(n){
+  if(n===1){
+    let correct=0;
+    s1data.forEach((item,i)=>{
+      const inp = document.getElementById(`s1-in-${i}`);
+      const fb = document.getElementById(`s1-fb-${i}`);
+      const val = norm(inp.value);
+      const ok = item.answers.some(a=>norm(a)===val);
+      fb.textContent = ok ? "✔ toʻgʻri" : "✘ notoʻgʻri — toʻgʻrisi: "+item.answers[0];
+      fb.className = "feedback " + (ok?"ok":"bad");
+      if(ok) correct++;
+    });
+    scores[1] = {correct, total:s1data.length};
+    document.getElementById('stamp1').style.display='inline-block';
+  }
+  if(n===2){
+    let correct=0;
+    s2data.forEach((item,i)=>{
+      const inp = document.getElementById(`s2-in-${i}`);
+      const fb = document.getElementById(`s2-fb-${i}`);
+      const val = norm(inp.value);
+      const ok = item.answers.some(a=>norm(a)===val);
+      fb.textContent = ok ? "✔ toʻgʻri" : "✘ notoʻgʻri — toʻgʻrisi: "+item.answers[0];
+      fb.className = "feedback " + (ok?"ok":"bad");
+      if(ok) correct++;
+    });
+    scores[2] = {correct, total:s2data.length};
+    document.getElementById('stamp2').style.display='inline-block';
+  }
+  if(n===3){
+    let correct=0;
+    s3data.forEach((item,i)=>{
+      item.opts.forEach((o,oi)=>{
+        const el = document.getElementById(`s3-opt-${i}-${oi}`);
+        el.classList.remove('selected');
+        if(oi===item.correct) el.classList.add('correct');
+        else if(s3selected[i]===oi) el.classList.add('incorrect');
+      });
+      if(s3selected[i]===item.correct) correct++;
+    });
+    scores[3] = {correct, total:s3data.length};
+    document.getElementById('stamp3').style.display='inline-block';
+  }
+  if(n===4){
+    let correct=0;
+    s4answers.forEach((answers,i)=>{
+      const inpA = document.getElementById(`s4-in-${i}-a`);
+      const inpB = document.getElementById(`s4-in-${i}-b`);
+      if(!inpA || !inpB) return;
+      const combined = norm(inpA.value + " " + inpB.value);
+      const ok = answers.some(a=>norm(a)===combined);
+      const color = ok ? "var(--green)" : "var(--red)";
+      const bg = ok ? "#e5f2e7" : "#f7e6e5";
+      inpA.style.borderColor = color; inpA.style.background = bg;
+      inpB.style.borderColor = color; inpB.style.background = bg;
+      if(ok) correct++;
+    });
+    scores[4] = {correct, total:s4answers.length};
+    document.getElementById('stamp4').style.display='inline-block';
+  }
+  updateTotal();
+}
+
+function revealSection(n){
+  if(n===1){
+    s1data.forEach((item,i)=>{
+      document.getElementById(`s1-in-${i}`).value = item.answers[0].replace(/^\w/,c=>c.toUpperCase());
+    });
+  }
+  if(n===2){
+    s2data.forEach((item,i)=>{
+      document.getElementById(`s2-in-${i}`).value = item.answers[0];
+    });
+  }
+  if(n===4){
+    s4answers.forEach((answers,i)=>{
+      const inpA = document.getElementById(`s4-in-${i}-a`);
+      const inpB = document.getElementById(`s4-in-${i}-b`);
+      const parts = answers[0].split(" ");
+      if(inpA) inpA.value = parts[0];
+      if(inpB) inpB.value = parts.slice(1).join(" ");
+    });
+  }
+  checkSection(n);
+}
+
+updateTotal();
+</script>
+
+</body>
+</html>
